@@ -12,7 +12,7 @@ of `Vector{Bool}`, `UInt64`, `String`, etc. The abstractions supporting this ide
 - *bit string*:  an `AbstractString` whose characters are all `'1'` and `'0'`. In some contexts, formatting
    characters may be present as well.
 
-!!! warn
+!!! warning
     The API of `BitsX` is large, perhapse too large. Much of it is rather exploratory and incomplete.
     In particular, interfaces for types that require a lot of implemenation are incomplete.
 
