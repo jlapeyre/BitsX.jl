@@ -11,7 +11,7 @@ masks used by `parse_bin`.
 """
 module BitIntegersX
 
-using BitIntegers: BitIntegers, UInt256, UInt512, UInt1024
+import BitIntegers: BitIntegers, UInt1024, UInt256, UInt512
 
 # We used to vendor BitIntegers. Not needed now.
 # Should we have users get these symbols directly from BitIntegers?

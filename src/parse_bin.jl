@@ -5,9 +5,9 @@ This submodule implements [`parse_bin`](@ref), a fast parser of bit strings.
 """
 module ParseBin
 
-using Base: CodeUnits
-using ...BitsX.BitsBase: inttype
-using ...BitsX.Bits: normalize_bitstring
+import Base: CodeUnits
+import ..BitsBase: inttype
+import ..Bits: normalize_bitstring
 
 export parse_bin
 
@@ -17,9 +17,9 @@ export parse_bin
 
 module _ParseBin
 
-using Base: CodeUnits
-using ...BitsX.BitsBase: is_one_char, is_zero_char
-using ...BitIntegersX: min_uint_type, get_one_bit_masks
+import Base: CodeUnits
+import ...BitsBase: is_one_char, is_zero_char
+import ...BitIntegersX: get_one_bit_masks, min_uint_type
 
 # Compute the narrowest unsigned integer type to represent binary number encoded in a string
 _min_uint_type(s::AbstractString) = min_uint_type(ncodeunits(s))
@@ -99,7 +99,7 @@ end
 
 end  # module _ParseBin
 
-import ._ParseBin: _parse_bin, _min_uint_type, _length_in_UInt8
+import ._ParseBin: _length_in_UInt8, _min_uint_type, _parse_bin
 
 """
     parse_bin([::Type{T}], s::Union{AbstractString, AbstractVector{UInt8}}; filter=false, rev=false)

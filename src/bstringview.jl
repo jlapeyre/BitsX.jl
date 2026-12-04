@@ -9,7 +9,7 @@ module BStringViews
 # Maybe @bsv should be removed, or have a different name
 export BStringView, @bsv, bstringview
 
-import ...BitsX.BitsBase
+import ..BitsBase
 
 """
     BStringView{AT} <: AbstractString
@@ -131,9 +131,9 @@ end
 
 module _BStringViews
 
-import ...BitsX.BStrings
-import ...BitsX.BitsBase
-import ...BitsX.Bits
+import ...BStrings
+import ...BitsBase
+import ...Bits
 
 import ..BStringViews: BStringView, bstringview
 

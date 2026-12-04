@@ -11,8 +11,8 @@ an `AbstractArray` without copying.
 module BitArrayViews
 
 #using BitsX._BitsX: bitlength, bitgetindex, is_one_char, check_bitstring
-using BitsX.BitsBase: bitlength, is_one_char, check_bitstring
-using BitsX.Bits: bitgetindex
+import ..BitsBase: bitlength, check_bitstring, is_one_char
+import ..Bits: bitgetindex
 
 export BitArrayView, BitVectorView, BitMatrixView,
     is_little_endian, bitvecview, bitmatview, bitarrview

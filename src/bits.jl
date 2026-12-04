@@ -8,11 +8,8 @@ module Bits
 
 import ..BitsX: Word
 
-import ..BitsX.BitsBase: BitsBase, bitsizeof, bitlength, ZeroBased, OneBased, IndexBase, asint,
-    from_binary_char, is_binary_char, is_zero_char, is_one_char, count_bits, bitsize,
-    biteachindex, bit
-
-import ..BitsX.BitsBase._BitsBase: _BitsBase, BoolOrVal, _toVal, _zero, _ZERO_CHAR_CODE, _ONE_CHAR_CODE
+import ..BitsBase: asint, bit, biteachindex, bitlength, bitsize, bitsizeof, count_bits,
+    IndexBase, is_binary_char, is_one_char, is_zero_char, OneBased, ZeroBased
 
 import Random
 
@@ -22,8 +19,8 @@ export randbitstring, randbitstring!, BitStringSampler, normalize_bitstring,
 
 module _Bits
 
-import ...BitsX.BitsBase: bitsizeof
-import ...BitsX.BitsBase._BitsBase: _ZERO_CHAR_CODE, _ONE_CHAR_CODE
+import ...BitsBase: bitsizeof
+import ...BitsBase._BitsBase: _ONE_CHAR_CODE, _ZERO_CHAR_CODE
 
 import Random
 # This is only an optimization. Tests are highly variable for unknown reasons.
