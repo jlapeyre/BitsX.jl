@@ -5,7 +5,7 @@ This module implements a few functions for constructing `Base.BitArray` objects.
 """
 module BitArrays
 
-using ..BitsX.BitsBase: asint, bitlength, bitsize, bitsizeof
+using ..BitsX.BitsBase: asuint, bitlength, bitsize, bitsizeof
 
 export bitvector, bitarray, bitarray!
 
@@ -28,9 +28,9 @@ BitVector (alias for BitArray{1})
 """
 function bitvector(x::Union{Integer, Base.IEEEFloat})
     _bits = BitArray(undef, 8 * sizeof(x))
-    xi = asint(x)
+    xi = asuint(x)
     if sizeof(x) <= 8
-        @inbounds _bits.chunks[1] = xi
+        @inbounds _bits.chunks[1] = xi % UInt64
     else
         for i in eachindex(_bits.chunks)
             @inbounds _bits.chunks[i] = (xi >> (64 * (i - 1)) % UInt64)
@@ -65,9 +65,9 @@ function bitarray(x::Union{Integer, Base.IEEEFloat}, dims::Int...)
             throw(DimensionMismatch(lazy"Storage bits $(bitlength(x)) too small for dims $dims"))
     end
     _bits = BitArray(undef, dims...)
-    xi = asint(x)
+    xi = asuint(x)
     if sizeof(x) <= 8
-        @inbounds _bits.chunks[1] = xi
+        @inbounds _bits.chunks[1] = xi % UInt64
     else
         for i in eachindex(_bits.chunks)
             @inbounds _bits.chunks[i] = (xi >> (64 * (i - 1)) % UInt64)

@@ -38,7 +38,7 @@ end
     unsafe_bitgetindex(B.chunks, i)
 end
 
-@inline Base.length(B::SBitArray{<:Any,M}) where M = M
+@inline Base.length(B::SBitArray) = prod(B.dims)
 @inline Base.size(B::SBitVector) = (length(B),)
 @inline Base.size(B::SBitArray) = B.dims
 

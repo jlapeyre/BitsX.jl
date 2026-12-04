@@ -1,0 +1,53 @@
+# Regression tests for bugs found while reviewing the package.
+
+using BitsX.Bits: BitStringArray
+
+@testset "regressions: BigFloat bits" begin
+    x = big"1.5"
+    @test bitlength(x) == 1 + 8 * sizeof(Clong) + precision(x)
+    # The most significant bit of the significand of 1.5 is set, and the next one too.
+    p = precision(x)
+    @test tstbit(x, p)
+    @test tstbit(x, p - 1)
+    @test !tstbit(x, p - 2)
+    @test tstbit(-x, bitlength(x))   # sign bit
+    @test !tstbit(x, bitlength(x))
+end
+
+@testset "regressions: BitStringArray" begin
+    B = BitStringArray(["101", "011"])
+    @test size(B) == (3, 2)
+    @test size(B, 1) == 3
+    @test size(B, 2) == 2
+    @test size(B, 3) == 1
+    @test eltype(B) == Bool
+    @test [B[i] for i in 1:6] == [true, false, true, false, true, true]
+    @test B[1, 2] === false
+    @test B[3, 2] === true
+    @test collect(B) == Bool[1 0; 0 1; 1 1]
+    @test_throws BoundsError B[7]
+end
+
+@testset "regressions: bitvector and bitarray of negative values" begin
+    @test bitvector(Int8(-1)) == trues(8)
+    @test bitvector(Int64(-1)) == trues(64)
+    @test bitvector(Int128(-1)) == trues(128)
+    @test bitvector(-1.0) == bitvector(reinterpret(UInt64, -1.0))
+    @test bitvector(Float32(-2)) == bitvector(reinterpret(UInt32, Float32(-2)))
+    @test bitarray(-1.0) == bitvector(-1.0)
+    @test bitarray(Int16(-1), (4, 4)) == trues(4, 4)
+    @test bitvector(0x81) == Bool[1, 0, 0, 0, 0, 0, 0, 1]
+end
+
+@testset "regressions: parse_bin long strings" begin
+    s = "1" * "0"^699 # longer than the threshold for parsing via BigInt
+    x = parse_bin(UInt1024, s)
+    @test x == UInt1024(1) << 699
+    @test parse_bin(UInt1024, codeunits(s)) == x
+    @test parse_bin(UInt1024, s; rev=true) == UInt1024(1)
+    @test parse_bin(UInt1024, codeunits(s); rev=true) == UInt1024(1)
+    s_spaced = join(collect(s), ' ')
+    @test parse_bin(UInt1024, s_spaced; filter=true) == x
+    @test parse_bin(BigInt, codeunits("1011")) == 11
+    @test parse_bin(BigInt, codeunits("1011"); rev=true) == 13
+end

@@ -498,10 +498,10 @@ to instance.
 bitlength(x::T) where T = bitsizeof(T)
 bitlength(x::NTuple{N, <:Integer}) where {N} = N
 
-function bitlength(x::BigFloat)
-    MPFR_EXP_BITSIZE = bitsizeof(Clong)
-    1 + MPFR_EXP_BITSIZE + precision(x)
-end
+# Number of bits in the exponent of a `BigFloat`
+const MPFR_EXP_BITSIZE = bitsizeof(Clong)
+
+bitlength(x::BigFloat) = 1 + MPFR_EXP_BITSIZE + precision(x)
 
 bitlength(x::BigInt) = abs(x.size) * Base.GMP.BITS_PER_LIMB # bitsizeof(Base.GMP.Limb)
 bitlength(v::AbstractArray) = length(v)
@@ -801,7 +801,11 @@ function tstbit(x::BigFloat, i::Integer)
         end
     else
         nlimbs = (prec-1) ÷ Base.GMP.BITS_PER_LIMB + 1
-        unsafe_tstbit(x.d, i + nlimbs * Base.GMP.BITS_PER_LIMB - prec)
+        GC.@preserve x begin
+            # `x.d` is a `Ptr` in older Julia versions, and a wrapper of `Memory` in newer ones.
+            ptr = Base.unsafe_convert(Ptr{Base.GMP.Limb}, x.d)
+            unsafe_tstbit(ptr, i + nlimbs * Base.GMP.BITS_PER_LIMB - prec)
+        end
     end
 end
 

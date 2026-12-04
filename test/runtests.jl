@@ -22,6 +22,7 @@ import Documenter
 
 include("test_aqua.jl")
 include("test_bitsx.jl")
+include("test_regressions.jl")
 
 Documenter.DocMeta.setdocmeta!(BitsX, :DocTestSetup, :(using BitsX); recursive=true)
 Documenter.doctest(BitsX)
