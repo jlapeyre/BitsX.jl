@@ -43,7 +43,8 @@ end
 # `sep` is the number of bits between spaces. If sep==0, then no spaces are written.
 # `indf` is either `identity` or a function that reverses indices.
 @inline  function ___bin(x, len::Int, str_len, sep::Int, indf)
-    StringMemory = Base.StringMemory
+    # `StringMemory` is new in Julia 1.11. `StringVector` is slightly slower.
+    StringMemory = @static isdefined(Base, :StringMemory) ? Base.StringMemory : Base.StringVector
     bitcast = Base.bitcast
     trunc_int = Base.trunc_int
     lshr_int = Base.lshr_int
