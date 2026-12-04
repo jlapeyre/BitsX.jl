@@ -23,10 +23,10 @@ import Documenter
 include("test_aqua.jl")
 include("test_bitsx.jl")
 include("test_regressions.jl")
+include("test_coverage.jl")
 
 Documenter.DocMeta.setdocmeta!(BitsX, :DocTestSetup, :(using BitsX); recursive=true)
 Documenter.doctest(BitsX)
 
-# @static if Base.VERSION >= v"1.7"
-#     include("test_jet.jl")
-# end
+# JET analysis runs only if the environment variable BITSX_JET_TEST is "true"
+include("test_jet.jl")

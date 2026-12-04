@@ -129,3 +129,14 @@ end
     @test c == UInt8[0xff, 0x03]
     @test_throws BoundsError size(BitArrayX(UInt8, undef, 3), 0)
 end
+
+@testset "regressions: setindex! into Array of StaticBitVectorN" begin
+    S = BitsX.StaticBitVectors._StaticBitVectors.StaticBitVectorN{UInt8, 3}
+    v = [S(0x01)]
+    v[1] = 0x05
+    @test v[1] == S(0x05)
+    v[1] = 3
+    @test v[1] == S(0x03)
+    v[1] = "110"
+    @test v[1] == S(0x06)
+end

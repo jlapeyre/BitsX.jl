@@ -348,8 +348,11 @@ Base.setindex!(v::Array{<:StaticBitVectorN}, val::Union{Number, AbstractString},
 
 function _setindex!(
     v::Array{StaticBitVectorN{T,N}}, val::Union{Number, AbstractString}, inds...) where {T, N}
-    return setindex!(v, StaticBitVectorN{T,N}(val), inds...)
+    return setindex!(v, _to_static_bitvector_n(StaticBitVectorN{T,N}, val), inds...)
 end
+
+_to_static_bitvector_n(::Type{StaticBitVectorN{T,N}}, val::Number) where {T, N} = StaticBitVectorN{T,N}(T(val))
+_to_static_bitvector_n(::Type{S}, val::AbstractString) where {S <: StaticBitVectorN} = bits(S, val)
 
 const _int_types = ((Symbol(pref, :Int, n) for n in (8, 16, 32, 64, 128) for pref in ("", "U"))...,)
 for T in (_int_types..., :BigInt, :count_ones)
