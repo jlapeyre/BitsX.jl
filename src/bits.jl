@@ -292,9 +292,10 @@ undigits(A; base=10, rev=false) = undigits(Int, A; base, rev)
 function undigits(::Type{IntT}, A; base=10, rev=false) where IntT
     base == 2 && IntT <: Unsigned && return _Bits._undigits_base_2(IntT, A, rev)
     n = zero(IntT)
+    b = IntT(base) # Converting `base` keeps the type of `n` stable
     inds = rev ? eachindex(A) : reverse(eachindex(A))
     @inbounds for i in inds
-        n = Base.checked_add(Base.checked_mul(base, n), IntT(A[i]))
+        n = Base.checked_add(Base.checked_mul(b, n), IntT(A[i]))
     end
     return n
 end

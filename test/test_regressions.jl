@@ -140,3 +140,12 @@ end
     v[1] = "110"
     @test v[1] == S(0x06)
 end
+
+@testset "regressions: undigits return type" begin
+    @test undigits(UInt8, [1, 2]; base=10) === 0x15
+    @test (@inferred undigits(UInt8, [1, 2]; base=10)) === 0x15
+    @test (@inferred undigits(UInt8, [1, 0, 1]; base=2)) === 0x05
+    @test undigits(Int16, [3, 2]; base=16) === Int16(0x23)
+    @test undigits(BigInt, [1, 2, 3]) == 321
+    @test_throws OverflowError undigits(UInt8, [9, 9, 9])
+end
