@@ -1,4 +1,10 @@
 #  This name is misleading
+"""
+    StaticBitVectors
+
+This submodule implements immutable bit vectors whose bits are stored in a single
+(possibly very wide) integer. The main entry point is [`bits`](@ref).
+"""
 module StaticBitVectors
 
 export bits, StaticBitVector, StaticBitVectorView
@@ -134,6 +140,20 @@ Base.bitstring(bv::AbstractStaticBitVector) = bitstring(parent(bv))
 
 Base.:(>>)(x::T, i) where T<:AbstractStaticBitVector = T(x.x >> i)
 
+"""
+    StaticBitVectorView{T}(x::T)
+
+An immutable view of all of the bits of `x` as an `AbstractVector{Bool}`. The first element is
+the least significant bit. The length is the number of bits in `x`.
+
+`bits(x)` returns a `StaticBitVectorView`.
+
+# Examples
+```jldoctest
+julia> StaticBitVectorView(0x0b)
+<00001011>
+```
+"""
 struct StaticBitVectorView{T} <: AbstractStaticBitVector{T}
     x::T
 end
@@ -194,6 +214,21 @@ function Base.iterate(bv::AbstractStaticBitVector, i::Int=0)
     (((>>>(bv.x, UInt(i))) & UInt64(1)) != 0, i + 1)
 end
 
+"""
+    StaticBitVector{T}(x, n::Integer)
+
+An immutable `AbstractVector{Bool}` of length `n` whose bits are the lowest `n` bits of `x`,
+which is stored as a value of type `T`. The first element is the least significant bit. Bits of
+`x` above the first `n` bits are set to zero.
+
+`bits(x, n)` returns a `StaticBitVector`.
+
+# Examples
+```jldoctest
+julia> StaticBitVector(0x0b, 4)
+<1011>
+```
+"""
 struct StaticBitVector{T<:Real} <: AbstractStaticBitVectorLen{T}
     x::T
     len::Int

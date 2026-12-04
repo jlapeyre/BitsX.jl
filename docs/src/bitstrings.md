@@ -28,6 +28,11 @@ BitsX.BStrings.bstring
 BitsX.BStringViews.bstringview
 ```
 
+### `BStringView`
+```@docs
+BitsX.BStringViews.BStringView
+```
+
 ### `@bsv`
 ```@docs
 BitsX.BStringViews.@bsv
@@ -60,4 +65,9 @@ BitsX.Bits.randbitstring
 ### `randbitstring!`
 ```@docs
 BitsX.Bits.randbitstring!
+```
+
+### `BitStringSampler`
+```@docs
+BitsX.Bits.BitStringSampler
 ```

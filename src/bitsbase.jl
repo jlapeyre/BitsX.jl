@@ -93,17 +93,23 @@ end # module _BitsBase
 
 import ._BitsBase: _BitsBase, _toVal, BoolOrVal, _ONE_CHAR_CODE, _ZERO_CHAR_CODE
 
+"""
+    abstract type IndexBase
+
+Supertype of types used for dispatch to select the index of the first bit.
+The subtypes are [`OneBased`](@ref) and [`ZeroBased`](@ref).
+"""
 abstract type IndexBase end
 
 """
-   struct OneBased
+    struct OneBased <: IndexBase
 
 A type used for dispatch that signifies that the first index is one.
 """
 struct OneBased <: IndexBase end
 
 """
-   struct OneBased
+    struct ZeroBased <: IndexBase
 
 A type used for dispatch that signifies that the first index is zero.
 """
@@ -200,6 +206,14 @@ If `T <: Integer`, or a matrix thereof, return `zero(::T)`. If `T` is any other
 `AbstractArray`, or an `AbstractString`, `AbstractFloat`, or `Complex`, throw a `MethodError`.
 
 The fallback method returns `zero(x)`.
+
+# Examples
+```jldoctest
+julia> binzero.((Char, '-', Int, UInt8, 42))
+('0', '0', 0, 0x00, 0)
+```
+
+See also [`binone`](@ref), [`isbinzero`](@ref).
 """
 binzero(x) = zero(x)
 
@@ -207,6 +221,8 @@ binzero(x) = zero(x)
     binone(x::T)
 
 The value of type `T` representing bit value one.
+
+The rules are the same as for [`binzero`](@ref).
 
 # Examples
 ```jldoctest
@@ -218,17 +234,6 @@ binone(x) = one(x)
 binone(::Type{Char}) = '1'
 binone(::Type{AbstractString}) = "1"
 
-"""
-    binzero(x)
-
-The value of type `T` representing bit value zero.
-
-# Examples
-```jldoctest
-julia> binzero.((Char, '-', Int, UInt8, 42))
-('0', '0', 0, 0x00, 0)
-```
-"""
 binzero(::Type{Char}) = '0'
 binzero(::Char) = '0'
 binone(::Char) = '1'
@@ -245,6 +250,12 @@ end
 
 Return `true` if `x` represents bit value zero.
 
+# Examples
+```jldoctest
+julia> isbinzero.((0, '0', false, 1, '1'))
+(true, true, true, false, false)
+```
+
 See also [`binzero`](@ref).
 """
 isbinzero(x) = x == binzero(x)
@@ -253,6 +264,12 @@ isbinzero(x) = x == binzero(x)
     isbinone(x)
 
 Return `true` if `x` represents bit value one.
+
+# Examples
+```jldoctest
+julia> isbinone.((0, '0', false, 1, '1'))
+(false, false, false, true, true)
+```
 
 See also [`binone`](@ref).
 """
@@ -320,7 +337,7 @@ This is, of course, subjective in general. But this package has rules for what v
 of various types can be interpreted as `Bool`s.
 
 # Examples
-```jldocstring
+```jldoctest
 julia> isbin.((true, false, 1, 0, '1', '0', 42, 'c'))
 (true, true, true, true, true, true, false, false)
 
@@ -385,7 +402,7 @@ end
 Return `true` if all characters in `bit_str` are either `'0'` or `'1'`, otherwise `false`.
 
 # Examples
-```jldocstring
+```jldoctest
 julia> is_bitstring("11001100")
 true
 
@@ -419,9 +436,9 @@ Throw an `ArgumentError` unless all characters in `bit_str` are either `'0'` or 
 Otherwise, return `nothing`.
 
 # Examples
-```jldocstring
+```jldoctest
 julia> check_bitstring("11001100")
-true
+
 
 julia> check_bitstring("1010010b")
 ERROR: ArgumentError: Argument is not a bit string
@@ -622,8 +639,21 @@ function bitaxes(A)
     map(Base.oneto, bitsize(A))
 end
 
-# performance optimization, as in Base.
-#bitaxes1(A::AbstractArray{<:Any,0}) = OneTo(1)
+"""
+    bitaxes1(A)
+
+Return the first element of [`bitaxes(A)`](@ref bitaxes), that is, the valid range of indices of
+the first dimension of `A` when interpreted as an array of bits.
+
+# Examples
+```jldoctest
+julia> bitaxes1("101")
+Base.OneTo(3)
+
+julia> bitaxes1(0x01)
+Base.OneTo(8)
+```
+"""
 bitaxes1(A) = bitaxes(A)[1]
 
 """
@@ -651,9 +681,25 @@ bitlastindex(A) = last(biteachindex(A))
 """
     bit(x::Real, i::Integer)
 
-Similar to `Bits.bit` from registered `Bits.jl` package. A difference is that
-the return type here does not depend on the input type, but rather is always `Int`.
-(Check a. is this true and b. what do we prefer?)
+Return the `i`th bit of `x` as an `Int`, either `0` or `1`. The least significant bit has
+index `1`. Floating-point values are treated as their bit representation.
+
+This is similar to `Bits.bit` from the `Bits.jl` package. A difference is that the return
+type here does not depend on the input type, but rather is always `Int`.
+
+# Examples
+```jldoctest
+julia> bit(0b101, 3)
+1
+
+julia> bit(0b101, 1:3)
+3-element Vector{Int64}:
+ 1
+ 0
+ 1
+```
+
+See also [`tstbit`](@ref), [`bit0`](@ref).
 """
 @inline bit(x::Integer, i::Integer) = ((Base.:(>>>)(x, UInt(i-1))) & 1) % Int
 bit(x::AbstractFloat, i::Integer) = bit(asint(x), i)

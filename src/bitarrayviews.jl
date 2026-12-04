@@ -2,6 +2,12 @@
 ### BitArrayViews
 ###
 
+"""
+    BitArrayViews
+
+This submodule implements [`BitArrayView`](@ref), which views a bit string or an integer as
+an `AbstractArray` without copying.
+"""
 module BitArrayViews
 
 #using BitsX._BitsX: bitlength, bitgetindex, is_one_char, check_bitstring
@@ -43,7 +49,18 @@ struct BitArrayView{V, N, T, ET} <: AbstractArray{V, N}
     end
 end
 
+"""
+    BitVectorView{V, T}
+
+Alias for a one-dimensional [`BitArrayView`](@ref). See [`bitvecview`](@ref).
+"""
 const BitVectorView{V, T} = BitArrayView{V, 1, T}
+
+"""
+    BitMatrixView{V, T}
+
+Alias for a two-dimensional [`BitArrayView`](@ref). See [`bitmatview`](@ref).
+"""
 const BitMatrixView{V, T} = BitArrayView{V, 2, T}
 
 #BitArrayView(s::AbstractString); check=_DEFAULT_CHECK) = BitArrayView{Bool}(s, Val(ET); check=check)
@@ -123,6 +140,13 @@ function bitmatview(::Type{V}, data, dims, ::Val{ET}=Val(false); kwargs...) wher
     return BitArrayView{V, 2, ET}(data, dims; kwargs...)
 end
 
+"""
+    bitarrview([::Type{V} = Bool], data, dims; check=true)
+
+Return a view of `data`, a bit string or an integer, as an `AbstractArray{V}` with dimensions `dims`.
+
+See also [`bitvecview`](@ref), [`bitmatview`](@ref).
+"""
 bitarrview(z, dims; kwargs...) = bitarrview(Bool, z, dims; kwargs...)
 bitarrview(::Type{V}, z, dims, ::Val{ET}=Val(ET); kwargs...) where {V, ET} = BitArrayView{V, length(dims), ET}(z, dims; kwargs...)
 

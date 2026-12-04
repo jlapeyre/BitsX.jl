@@ -92,6 +92,11 @@ bitsize
 bitaxes
 ```
 
+### `bitaxes1`
+```@docs
+bitaxes1
+```
+
 ### `biteachindex`
 ```@docs
 biteachindex
@@ -145,6 +150,11 @@ unsafe_tstbit
 ```
 
 ## Index base
+
+### `IndexBase`
+```@docs
+IndexBase
+```
 
 ### `ZeroBased`
 ```@docs

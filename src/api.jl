@@ -1,3 +1,9 @@
+"""
+    API
+
+This module re-exports the exported names of all submodules of `BitsX`. `BitsX` in turn
+re-exports all names exported by `API`.
+"""
 module API
 
 import Reexport

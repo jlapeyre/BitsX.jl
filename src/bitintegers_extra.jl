@@ -2,6 +2,13 @@
 ### BitInteger support
 ###
 
+"""
+    BitIntegersX
+
+This submodule supports unsigned integer types whose widths are any multiple of 8 bits, using
+[BitIntegers.jl](https://github.com/rfourquet/BitIntegers.jl). It also caches the single-bit
+masks used by `parse_bin`.
+"""
 module BitIntegersX
 
 using BitIntegers: BitIntegers, UInt256, UInt512, UInt1024

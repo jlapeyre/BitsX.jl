@@ -1,3 +1,9 @@
+"""
+    BitArraysX
+
+This submodule implements bit arrays similar to `Base.BitArray`, but with chunks of
+unsigned integer types other than `UInt64`. It is incomplete and experimental.
+"""
 module BitArraysX
 
 export AbstractBitArray, AbstractBitMatrix, AbstractBitVector,
@@ -13,25 +19,30 @@ bitsizeof(::Type{T}) where T = sizeof(T) * 8
 ### AbstractBitArray
 ###
 
-# The type parameters are a bit unusual, `T` refers to the backing storage
-# type. The eltype is always `Bool`.
+"""
+    AbstractBitArray{T, N} <: AbstractArray{Bool, N}
+
+Supertype for `N`-dimensional arrays of bits stored in chunks of type `T`.
+
+The type parameters are unusual: `T` is the type of the backing storage, not the element
+type. The element type is always `Bool`.
+"""
 abstract type AbstractBitArray{T, N} <: AbstractArray{Bool, N} end
 
-# """
-#     AbstractBitVector{T}
+"""
+    AbstractBitVector{T}
 
-# Supertype for one-dimensional arrays (or array-like types) with
-# elements of type `T`. Alias for [`AbstractBitArray{T,1}`](@ref).
-# """
+Supertype for one-dimensional bit arrays stored in chunks of type `T`.
+Alias for [`AbstractBitArray{T,1}`](@ref AbstractBitArray).
+"""
 const AbstractBitVector{T} = AbstractBitArray{T,1}
 
-# """
-#     AbstractBitMatrix{T}
+"""
+    AbstractBitMatrix{T}
 
-# Not a good doc string.
-# Supertype for two-dimensional arrays (or array-like types) with
-# elements of type `T`. Alias for [`AbstractBitArray{T,2}`](@ref).
-# """
+Supertype for two-dimensional bit arrays stored in chunks of type `T`.
+Alias for [`AbstractBitArray{T,2}`](@ref AbstractBitArray).
+"""
 const AbstractBitMatrix{T} = AbstractBitArray{T,2}
 
 @inline function unsafe_bitgetindex(B::AbstractBitArray{T}, i::Int) where T
@@ -103,7 +114,7 @@ function _length_from_dims(dims)
 end
 
 """
-   BitArrayX{T<:Unsigned, N} <: AbstractArray{Bool, N}
+    BitArrayX{T<:Unsigned, N} <: AbstractBitArray{T, N}
 
 A partial reimplementation of `BitArray` for chunks of type `T` other
 than `UInt64`.
@@ -140,7 +151,18 @@ struct BitArrayX{T<:Unsigned, N} <: AbstractBitArray{T, N}
     end
 end
 
+"""
+    BitVectorX{T}
+
+Alias for [`BitArrayX{T, 1}`](@ref BitArrayX).
+"""
 const BitVectorX{T} = BitArrayX{T, 1} where T
+
+"""
+    BitMatrixX{T}
+
+Alias for [`BitArrayX{T, 2}`](@ref BitArrayX).
+"""
 const BitMatrixX{T} = BitArrayX{T, 2} where T
 
 Base.length(b::AbstractBitArray) = b.len
@@ -300,6 +322,18 @@ end
 ### BitArrayAlt
 ###
 
+"""
+    BitArrayAlt{T<:Unsigned, N} <: AbstractBitArray{T, N}
+
+A bit array that wraps existing chunk data of type `T` in which each column is stored
+in its own block of whole chunks.
+
+If the first dimension is `n`, each column occupies the smallest number of chunks that holds
+`n` bits. The unused bits are at the beginning (the low end) of each block.
+
+Construct a `BitArrayAlt` with `BitArrayAlt(chunks::Chunks, dims...)`. The chunk data is
+not copied or modified.
+"""
 struct BitArrayAlt{T<:Unsigned, N} <: AbstractBitArray{T, N}
     chunks::Vector{T}
     len::Int
@@ -321,7 +355,18 @@ struct BitArrayAlt{T<:Unsigned, N} <: AbstractBitArray{T, N}
     end
 end
 
+"""
+    BitVectorAlt{T}
+
+Alias for [`BitArrayAlt{T, 1}`](@ref BitArrayAlt).
+"""
 const BitVectorAlt{T} = BitArrayAlt{T, 1} where T
+
+"""
+    BitMatrixAlt{T}
+
+Alias for [`BitArrayAlt{T, 2}`](@ref BitArrayAlt).
+"""
 const BitMatrixAlt{T} = BitArrayAlt{T, 2} where T
 
 Base.IndexStyle(::Type{<:BitArrayAlt}) = Base.IndexLinear()
