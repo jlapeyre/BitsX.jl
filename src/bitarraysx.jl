@@ -142,7 +142,8 @@ struct BitArrayX{T<:Unsigned, N} <: AbstractBitArray{T, N}
         len = _length_from_dims(dims)
         nc = num_bit_chunks(T, len)
         nc > length(chunks) && throw(DimensionMismatch(lazy"Length of chunks $(length(chunks)) is smaller than required $nc"))
-        nc > 0 && (chunks[end] = T(0))
+        # Clear the unused bits in the final chunk, but keep the data bits.
+        nc > 0 && (chunks[nc] &= _msk_end(T, len))
         b = new(chunks, len, dims)
         # If we need to make this immutable, then do the following.
         # Or maybe do Union{NTuple, Nothing}
@@ -172,7 +173,7 @@ Base.size(b::AbstractBitArray) = b.dims
 Base.size(b::AbstractBitVector) = (b.len,)
 
 @inline function Base.size(B::AbstractBitVector, d::Integer)
-    d < 1 && throw_boundserror(size(B), d)
+    d < 1 && Base.throw_boundserror(size(B), d)
     ifelse(d == 1, B.len, 1)
 end
 
@@ -245,10 +246,6 @@ end
 
 ## Indexing: setindex! ##
 
-Base.@propagate_inbounds function setindex!(B::BitArrayX, X::AbstractArray, J0::Union{Colon,AbstractUnitRange{Int}})
-    _setindex!(IndexStyle(B), B, X, to_indices(B, (J0,))[1])
-end
-
 @inline function Base.setindex!(B::BitArrayX{T}, X::AbstractArray, I::BitArrayX{T}) where {T}
     @boundscheck checkbounds(B, I)
     _unsafe_setindex!(B, X, I)
@@ -263,7 +260,7 @@ end
 function _unsafe_setindex!(B::BitArrayX{T}, X::AbstractArray, I::BitArrayX{T}) where T
     Bc = B.chunks
     Ic = I.chunks
-    length(Bc) == length(Ic) || throw_boundserror(B, I)
+    length(Bc) == length(Ic) || Base.throw_boundserror(B, I)
     lc = length(Bc)
     lx = length(X)
     last_chunk_len = _modX(T, length(B)-1)+1

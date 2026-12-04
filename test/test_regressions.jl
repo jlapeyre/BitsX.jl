@@ -94,3 +94,38 @@ end
     @test length(bits(big"1.5")) == bitlength(big"1.5")
     @test occursin('|', repr(bits(big"1.5")))
 end
+
+@testset "regressions: bit array views" begin
+    @test BitArrayView("1011") == Bool[1, 0, 1, 1]
+    @test bitarrview("101100", (2, 3)) == Bool[1 1 0; 0 1 0]
+    @test bitarrview(Int, "101100", (2, 3)) == [1 1 0; 0 1 0]
+    # The integer argument is the number of rows
+    @test size(bitmatview("101100", 3)) == (3, 2)
+    @test size(bitmatview("101100", 2)) == (2, 3)
+    v = bitvecview(0x05)
+    @test String(v) == "00000101"
+    @test String(v) == join(Int.(collect(v)))
+    @test String(bitvecview("0110")) == "0110"
+end
+
+@testset "regressions: BStringView" begin
+    sv = bstringview(0x05, 3)
+    @test isvalid(sv, 1)
+    @test isvalid(sv, 3)
+    @test !isvalid(sv, 0)
+    @test !isvalid(sv, 4)
+    @test !isvalid(sv, 5)
+end
+
+@testset "regressions: BitArrayX from chunks" begin
+    c = UInt8[0x0b]
+    v = BitArrayX(Chunks(c))
+    @test collect(v) == Bool[1, 1, 0, 1, 0, 0, 0, 0]
+    @test c == UInt8[0x0b] # data is not clobbered
+    # Unused bits in the final chunk are cleared, data bits are kept
+    c = UInt8[0xff, 0xff]
+    v = BitArrayX{UInt8, 1}(Chunks(c), 10)
+    @test collect(v) == trues(10)
+    @test c == UInt8[0xff, 0x03]
+    @test_throws BoundsError size(BitArrayX(UInt8, undef, 3), 0)
+end

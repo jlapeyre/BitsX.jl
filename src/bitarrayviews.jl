@@ -64,7 +64,7 @@ Alias for a two-dimensional [`BitArrayView`](@ref). See [`bitmatview`](@ref).
 const BitMatrixView{V, T} = BitArrayView{V, 2, T}
 
 #BitArrayView(s::AbstractString); check=_DEFAULT_CHECK) = BitArrayView{Bool}(s, Val(ET); check=check)
-BitArrayView(s::AbstractString, ::Val{ET}=Val(ET); check=_DEFAULT_CHECK) where {ET} = BitArrayView{Bool, ET}(s; check=check)
+BitArrayView(s::AbstractString, ::Val{ET}=Val(false); check=_DEFAULT_CHECK) where {ET} = BitArrayView{Bool, ET}(s; check=check)
 BitArrayView(s::AbstractString, ET::Bool; check=_DEFAULT_CHECK) = BitArrayView{Bool, ET}(s; check=check)
 
 @inline Base.parent(bv::BitArrayView) = bv.s
@@ -116,11 +116,14 @@ bitvecview(x::Real, len::Integer=bitlength(x), et::Val{ET}=Val(false)) where ET 
 bitvecview(::Type{V}, x::Real, len::Integer=bitlength(x), ::Val{ET}=Val(false)) where {V, ET} = BitArrayView{V, 1, ET}(x, (len,))
 
 """
-    bitmatview([::Type{V} = Bool], str, [ncols::Integer = isqrt(bitlength(str))]; kwargs...)
+    bitmatview([::Type{V} = Bool], str, [nrows::Integer = isqrt(bitlength(str))]; kwargs...)
+    bitmatview([::Type{V} = Bool], str, dims::Tuple; kwargs...)
 
 Return a view of the bitstring `str` as a matrix, a `BitMatrixView{V, T} <: AbstractMatrix{V}`.
 
-If `ncols` is supplied, the number of rows will be the largest compatible with the length of `str`.
+If `nrows` is supplied, the number of columns will be the largest compatible with the length
+of `str`. If `nrows` is omitted, the matrix is square. If `dims` is supplied, it gives the
+number of rows and columns.
 On construction `str` will be validated as a bitstring. If the keyword argument `check=false` is passed,
 then no such check is made.
 """
@@ -131,9 +134,9 @@ function bitmatview(::Type{V}, data, ::Val{ET}=Val(false); kwargs...) where {V, 
     return BitArrayView{V, 2, ET}(data, (n, n); kwargs...)
 end
 
-function bitmatview(::Type{V}, data, ncols::Integer, ::Val{ET}=Val(false); kwargs...) where {V, ET}
-    nrows = div(bitlength(data), ncols)
-    return BitArrayView{V, 2, ET}(data, (ncols, nrows); kwargs...)
+function bitmatview(::Type{V}, data, nrows::Integer, ::Val{ET}=Val(false); kwargs...) where {V, ET}
+    ncols = div(bitlength(data), nrows)
+    return BitArrayView{V, 2, ET}(data, (nrows, ncols); kwargs...)
 end
 
 function bitmatview(::Type{V}, data, dims, ::Val{ET}=Val(false); kwargs...) where {V, ET}
@@ -148,7 +151,7 @@ Return a view of `data`, a bit string or an integer, as an `AbstractArray{V}` wi
 See also [`bitvecview`](@ref), [`bitmatview`](@ref).
 """
 bitarrview(z, dims; kwargs...) = bitarrview(Bool, z, dims; kwargs...)
-bitarrview(::Type{V}, z, dims, ::Val{ET}=Val(ET); kwargs...) where {V, ET} = BitArrayView{V, length(dims), ET}(z, dims; kwargs...)
+bitarrview(::Type{V}, z, dims, ::Val{ET}=Val(false); kwargs...) where {V, ET} = BitArrayView{V, length(dims), ET}(z, dims; kwargs...)
 
 @inline Base.size(bs::BitArrayView{<:Any, N, V}) where {N, V<:Real} = bs.dims
 @inline Base.size(bs::BitArrayView) = bs.dims # (ncodeunits(parent(bs)),)
@@ -192,7 +195,7 @@ Base._count(::typeof(identity), B::BitArrayView, ::Colon, init) = init + sum(iso
 
 # This returns an AbstractString not necessarily a String. Probably want a String
 Base.String(bs::BitArrayView{<:Any, <:Any, <:AbstractString}) = parent(bs)
-Base.String(bs::BitArrayView{<:Any, <:Any, <:Real}) = String(bitstringview(parent(bs)))
+Base.String(bs::BitArrayView{<:Any, <:Any, <:Real}) = String(UInt8[0x30 + (b % UInt8) for b in bs])
 
 # # Does this interface make sense? Should the user just do this: BitVector(bitvecview(s))
 # """
