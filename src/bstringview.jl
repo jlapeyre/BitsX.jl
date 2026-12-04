@@ -182,7 +182,7 @@ end
 Base.codeunit(sv::BStringView) = UInt8
 Base.codeunit(sv::BStringView, i::Integer) = BitsBase.to_binary_char_code(_getindex(sv, i)) #  % codeunit(sv)
 
-Base.isvalid(sv::BStringView, i::Integer) = in(i, BitsBase.bitaxes1(parent(sv)))
+Base.isvalid(sv::BStringView, i::Integer) = 1 <= i <= ncodeunits(sv)
 Base.length(sv::BStringView) = sv.len # bitlength(parent(sv))
 
 function Base.getindex(sv::BStringView, i::Integer)
