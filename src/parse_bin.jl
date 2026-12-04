@@ -7,6 +7,7 @@ module ParseBin
 
 using Base: CodeUnits
 using ...BitsX.BitsBase: inttype
+using ...BitsX.Bits: normalize_bitstring
 
 export parse_bin
 
@@ -45,9 +46,6 @@ function _parse_bin(::Type{T}, c::AbstractVector{UInt8}, filter::Bool, rev_func:
     return filter ? __parse_bin_permissive(T, c, rev_func)::T :
         __parse_bin(T, c, get_one_bit_masks(T), rev_func)::T
 end
-
-_parse_via_BigInt(::Type{T}, c::CodeUnits) where T = _parse_via_BigInt(T, c.s)
-_parse_via_BigInt(::Type{T}, s::AbstractString) where T = T(parse(BigInt, _ensure_string(s_or_c); base=2))
 
 # c - code units, (or Vector{UInt8}, but unsafe_wrap allocates, codeunits does not)
 @inline function __parse_bin(::Type{T}, c, one_bit_masks, rev_func::F)::T where {T, F}
@@ -207,10 +205,10 @@ end
 function parse_bin(::Type{T}, s_or_c::Union{AbstractString, CodeUnits}; filter::Bool=false, rev::Bool=false) where T
     BigInt_better_thresh = 650 # approx.
     if (_length_in_UInt8(s_or_c) > BigInt_better_thresh)
-        if rev
-            s_or_c = reverse(s_or_c)
-        end
-        return T(parse(BigInt, s_or_c; base=2)) # TODO: do filtering if requested
+        str = s_or_c isa CodeUnits ? s_or_c.s : s_or_c
+        filter && (str = normalize_bitstring(str))
+        rev && (str = reverse(str))
+        return T(parse(BigInt, str; base=2))
     end
     _parse_bin(T, s_or_c, filter, _rev_func(rev, s_or_c))::T
 end
@@ -248,10 +246,9 @@ end
 # For BigInt, we use Base.parse, if possible.
 @inline function parse_bin(::Type{BigInt}, s_or_c::Union{AbstractString, CodeUnits};  filter::Bool=false, rev::Bool=false)
     filter && throw(ArgumentError("filtering bit string not supported for type BigInt"))
-    if rev
-        s_or_c = reverse(s_or_c)
-    end
-    parse(BigInt, s_or_c; base=2)
+    str = s_or_c isa CodeUnits ? s_or_c.s : s_or_c
+    rev && (str = reverse(str))
+    parse(BigInt, str; base=2)
 end
 
 # If c is not CodeUnits, we don't know how to recover string, so can't convert first to BigInt

@@ -540,19 +540,24 @@ function BitStringArray(strs::T) where {T <: AbstractVector{<:AbstractString}}
 end
 
 Base.size(B::BitStringArray) = B.dims
-Base.size(B::BitStringArray, n::Integer) = size(B, n)
+Base.size(B::BitStringArray, n::Integer) = n <= ndims(B) ? B.dims[n] : 1
 
 # We may not want to store this. rather, compute it every time.
 Base.length(B::BitStringArray) = B.len
 
+# The first dimension indexes bits within a string. The remaining dimensions index the strings.
 function Base.getindex(B::BitStringArray, i::Integer)
-    bit(first(B.data), i)
+    @boundscheck checkbounds(B, i)
+    nbits = first(B.dims)
+    (j, k) = divrem(i - 1, nbits)
+    return bit(B.data[j + 1], k + 1) % Bool
 end
 
 function Base.getindex(B::BitStringArray, inds::Integer...)
+    @boundscheck checkbounds(B, inds...)
     i1 = first(inds)
-    inds = inds[2:end]
-    bit(B.data[inds...], i1)
+    inds = Base.tail(inds)
+    return bit(B.data[inds...], i1) % Bool
 end
 
 
