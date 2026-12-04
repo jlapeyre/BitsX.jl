@@ -51,3 +51,46 @@ end
     @test parse_bin(BigInt, codeunits("1011")) == 11
     @test parse_bin(BigInt, codeunits("1011"); rev=true) == 13
 end
+
+@testset "regressions: static bit vectors" begin
+    v = bits(0x0b, 4)
+    @test bitlength(v) == 4
+    @test bitsize(v) == (4,)
+    @test count_ones(v) == 3
+    @test count_zeros(v) == 1
+    @test bit_count_ones(v) == 3
+    @test bit_count_zeros(v) == 1
+    w = bits(0x0b)
+    @test bitlength(w) == 8
+    @test bitsize(w) == (8,)
+    @test count_zeros(w) == 5
+
+    # Slicing
+    @test w[1:4] == bits(0x0b, 4)
+    @test w[2:3] == bits(0x01, 2)
+    @test collect(w[2:4]) == collect(w)[2:4]
+    @test collect(w[[1, 2, 4]]) == collect(w)[[1, 2, 4]]
+    @test collect(bits(5)[1:2]) == [true, false]
+    f = bits(Float32(-7))
+    @test collect(f[1:23]) == collect(f)[1:23]
+    @test length(f[1:23]) == 23
+    @test_throws BoundsError w[0:3]
+    @test_throws BoundsError w[7:9]
+
+    # Zero-based
+    z = bits(BitsX.ZeroBased(), 0x0b, 4)
+    @test collect(z[0:1]) == [true, true]
+    @test z[0:1] isa BitsX.StaticBitVectors._StaticBitVectors.StaticBitVector0
+    @test getindex(BitsX.ZeroBased(), w, 0:3) == w[1:4]
+
+    # StaticBitVectorN
+    SBN = BitsX.StaticBitVectors._StaticBitVectors.StaticBitVectorN
+    @test SBN{UInt8}(0x05, 3) == SBN(0x05, Val(3))
+    @test bitlength(SBN{UInt8}(0x05, 3)) == 3
+
+    # Constructing BitVector and BigFloat views
+    @test bits(BitVector, "101") == BitVector([1, 0, 1])
+    @test bits(BitVector, "1 0 1"; strip=true) == BitVector([1, 0, 1])
+    @test length(bits(big"1.5")) == bitlength(big"1.5")
+    @test occursin('|', repr(bits(big"1.5")))
+end

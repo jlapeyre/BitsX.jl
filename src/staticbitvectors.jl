@@ -11,12 +11,14 @@ export bits, StaticBitVector, StaticBitVectorView
 
 module _StaticBitVectors
 
-import ...BitsX.Bits: normalize_bitstring, undigits, rightmask
+import ...BitsX.Bits: bit_count_ones, bit_count_zeros, normalize_bitstring, rightmask, undigits
 
 import ...BitsX.BitsBase._BitsBase: _BitsBase, _toVal, BoolOrVal
 
-import ...BitsX.BitsBase: ZeroBased, OneBased, IndexBase,
-    ZeroBased, OneBased, bitsizeof, bitsize, tstbit, bit
+import ...BitsX.BitsBase: IndexBase, MPFR_EXP_BITSIZE, OneBased, ZeroBased, asuint, bit,
+    bitlength, bitsize, bitsizeof, tstbit
+
+import ...BitsX.BitArrayViews: bitvecview
 
 import ...BitsX.BitIntegersX
 import ...BitsX.ParseBin: parse_bin
@@ -211,7 +213,7 @@ Base.:(<<)(x::T, i) where T<:AbstractStaticBitVectorLen = T(x.x << i, length(x))
 
 function Base.iterate(bv::AbstractStaticBitVector, i::Int=0)
     i >= length(bv) && return nothing
-    (((>>>(bv.x, UInt(i))) & UInt64(1)) != 0, i + 1)
+    (((>>>(_storage(bv.x), UInt(i))) & UInt64(1)) != 0, i + 1)
 end
 
 """
@@ -258,8 +260,8 @@ StaticBitVector0(x::T, n::Integer) where T = StaticBitVector0{typeof(x)}(x, n)
 @inline index_base(::Any) = OneBased()
 @inline index_base(::Type{<:StaticBitVector0}) = ZeroBased()
 
-bitsize(x::AbstractStaticBitVector{<:Real}) = bitsize(parent(x))
-bitlength(x::AbstractStaticBitVector) = prod(bitsize(x))
+bitsize(x::AbstractStaticBitVector) = (bitlength(x),)
+bitlength(x::StaticBitVectorView) = bitlength(parent(x))
 bitlength(x::AbstractStaticBitVectorLen) = x.len
 # TODO use data_type above ?
 bitsizeof(::Type{<:AbstractStaticBitVector{T}}) where T  = bitsizeof(T)
@@ -278,28 +280,41 @@ end
 
 @inline Base.getindex(v::AbstractStaticBitVector, i::Integer) = getindex(index_base(typeof(v)), v, i)
 
+# Storage for the result of indexing with a collection of indices.
+# Floats are stored as unsigned integers of the same width.
+_storage(x::AbstractFloat) = asuint(x)
+_storage(x) = x
+
+# Indexing with a collection returns a vector of the same kind as `v` (zero-based or not)
+_same_kind(::StaticBitVector0, x, n) = StaticBitVector0(x, n)
+_same_kind(::AbstractStaticBitVector, x, n) = StaticBitVector(x, n)
+
 function Base.getindex(v::AbstractStaticBitVector, a)
     return _getindex(Base.IteratorSize(a), v, a)
 end
 
-@inline function _getindex(::Union{Base.HasLength, Base.HasShape{1}}, v::AbstractStaticBitVector, a)
-    return StaticBitVector(bit(v.x, a), length(a))
+function _getindex(::Union{Base.HasLength, Base.HasShape{1}}, v::AbstractStaticBitVector, a)
+    @boundscheck checkbounds(v, a)
+    x = _storage(v.x)
+    T = typeof(x)
+    y = zero(T)
+    for (k, i) in enumerate(a)
+        @inbounds v[i] && (y |= one(T) << (k - 1))
+    end
+    return _same_kind(v, y, length(a))
 end
 
-function _getindex(::Union{Base.HasLength, Base.HasShape{1}}, v::AbstractStaticBitVectorLen, a::AbstractVector{<:Integer})
-    return typeof(v)(bit(v.x, a), length(a))
-end
-
-# TODO: This is incorrect sometimes
-# Eg. bits(5)[1:2] fails
 function Base.getindex(v::AbstractStaticBitVector, a::AbstractUnitRange{<:Integer})
-    x = bit(v.x, a)
-    v isa AbstractStaticBitVectorLen && return typeof(v)(x, length(a))
-    return StaticBitVector(x, length(a))
+    @boundscheck checkbounds(v, a)
+    x = _storage(v.x)
+    n = length(a)
+    y = (x >>> (first(a) - firstindex(v))) & rightmask(typeof(x), n)
+    return _same_kind(v, y, n)
 end
 
+# `a` is a zero-based range, whatever the index base of `v`.
 Base.getindex(::ZeroBased, v::AbstractStaticBitVector, a::AbstractUnitRange{<:Integer}) =
-    getindex(v, a .+ 1)
+    getindex(v, a .+ firstindex(v))
 
 ### StaticBitVectorN
 
@@ -309,7 +324,7 @@ struct StaticBitVectorN{T<:Real, N} <: AbstractStaticBitVectorLen{T}
         return new{T, N}(x & rightmask(T, N))
     end
     function StaticBitVectorN{T}(x::T, n::Integer) where {T<:Real}
-        return new{T, N}(x & rightmask(T, n))
+        return new{T, Int(n)}(x & rightmask(T, n))
     end
 end
 
