@@ -8,9 +8,9 @@ module BStrings
 export bstring
 
 module _BStrings
-# TODO: put this back
-#using ..BitsX.BitsBase: bitsizeof
-bitsizeof(::Type{T}) where T = 8 * sizeof(T)
+# The number of bits in the representation of a value of type `T`.
+# This differs from `BitsBase.bitsizeof` for `Bool`: here it is 8, there it is 1.
+_bitwidth(::Type{T}) where T = 8 * sizeof(T)
 
 # Need this barrier function, to make the anon func efficient. (probably is another way)
 function _bin(x, len::Int, pad::Bool, sep::Int, rev::Bool)
@@ -132,7 +132,7 @@ end
 
 end  # module _BStrings
 
-import ._BStrings: bitsizeof, _bin
+import ._BStrings: _bin, _bitwidth
 
 """
     bstring(x::T; len::Union{Int, Nothing}=nothing, rev::Bool=true, sep::Int=0, pad::Bool=false)
@@ -206,7 +206,7 @@ function bstring(x::T; len::Union{Int, Nothing}=nothing, pad::Bool=false, rev::B
     isnothing(len) || len >= 0 || throw(ArgumentError("len must be non-negative"))
     isprimitivetype(T) || throw(ArgumentError(LazyString(T, " not a primitive type")))
     if isnothing(len)
-        len = pad ? 1 : bitsizeof(T)
+        len = pad ? 1 : _bitwidth(T)
     end
     _bin(x, len, pad, sep, rev)
 end

@@ -91,7 +91,7 @@ _bitsizeof(isbits::Val{false}, T::Type) = throw(MethodError(bitsizeof, (T,)))
 
 end # module _BitsBase
 
-import ._BitsBase: _BitsBase, _toVal, BoolOrVal, _ONE_CHAR_CODE, _ZERO_CHAR_CODE
+import ._BitsBase: _BitsBase, BoolOrVal, _ONE_CHAR_CODE, _toVal, _ZERO_CHAR_CODE
 
 """
     abstract type IndexBase

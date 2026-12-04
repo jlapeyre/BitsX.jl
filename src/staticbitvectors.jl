@@ -11,17 +11,17 @@ export bits, StaticBitVector, StaticBitVectorView
 
 module _StaticBitVectors
 
-import ...BitsX.Bits: bit_count_ones, bit_count_zeros, normalize_bitstring, rightmask, undigits
+import ...Bits: bit_count_ones, bit_count_zeros, normalize_bitstring, rightmask, undigits
 
-import ...BitsX.BitsBase._BitsBase: _BitsBase, _toVal, BoolOrVal
+import ...BitsBase._BitsBase: BoolOrVal, _toVal
 
-import ...BitsX.BitsBase: IndexBase, MPFR_EXP_BITSIZE, OneBased, ZeroBased, asuint, bit,
-    bitlength, bitsize, bitsizeof, tstbit
+import ...BitsBase: asuint, bit, bitlength, bitsize, bitsizeof, IndexBase,
+    MPFR_EXP_BITSIZE, OneBased, tstbit, ZeroBased
 
-import ...BitsX.BitArrayViews: bitvecview
+import ...BitArrayViews: bitvecview
 
 import ...BitsX.BitIntegersX
-import ...BitsX.ParseBin: parse_bin
+import ...ParseBin: parse_bin
 
 # TODO: what do we expect that this supports? Can you index into Generator ? No.
 const _VEC_LIKE = Union{AbstractVector{<:Integer}, NTuple{<:Any, <:Integer}, Base.Generator{<:AbstractVector}}

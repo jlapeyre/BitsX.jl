@@ -13,7 +13,7 @@ export AbstractBitArray, AbstractBitMatrix, AbstractBitVector,
 
 module _BitArraysX
 
-bitsizeof(::Type{T}) where T = sizeof(T) * 8
+import ...BitsBase: bitsizeof
 
 ###
 ### AbstractBitArray
@@ -426,9 +426,8 @@ end
 
 end #module _BitArraysX
 
-import ._BitArraysX: AbstractBitArray, AbstractBitMatrix, AbstractBitVector,
-    BitArrayX, BitVectorX, Chunks, BitArrayAlt, BitVectorX, BitVectorAlt,
-    BitMatrixAlt, BitMatrixX
+import ._BitArraysX: AbstractBitArray, AbstractBitMatrix, AbstractBitVector, BitArrayAlt,
+    BitArrayX, BitMatrixAlt, BitMatrixX, BitVectorAlt, BitVectorX, Chunks
 
 """
     Chunks{T<:Unsigned}

@@ -5,7 +5,7 @@ This module implements a few functions for constructing `Base.BitArray` objects.
 """
 module BitArrays
 
-using ..BitsX.BitsBase: asuint, bitlength, bitsize, bitsizeof
+import ..BitsBase: asuint, bitlength, bitsize, bitsizeof
 
 export bitvector, bitarray, bitarray!
 
