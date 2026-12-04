@@ -1,3 +1,8 @@
+"""
+    BStrings
+
+This submodule implements [`bstring`](@ref), which converts values of primitive types to bit strings.
+"""
 module BStrings
 
 export bstring
@@ -130,7 +135,7 @@ end  # module _BStrings
 import ._BStrings: bitsizeof, _bin
 
 """
-    bstring(x::T; len::Union{Int, Nothing}, rev::Bool=true, sep::Int=0, pad::Bool=false)
+    bstring(x::T; len::Union{Int, Nothing}=nothing, rev::Bool=true, sep::Int=0, pad::Bool=false)
 
 Return a string giving the literal bit representation of `x` of a primitive type.
 
@@ -147,13 +152,13 @@ well.
 If `sep` is greater than zero, a space is inserted every `sep` bits.
 
 # Examples
-All bits are written by default. Most significant bit is leftmost.
+All bits are written by default. By default (`rev=true`), the least significant bit is leftmost.
 ```jldoctest
 julia> bstring(UInt16(11))
 "1101000000000000"
 ```
 
-If `rev` is `false`, the most significant bit is rightmost.
+If `rev` is `false`, the most significant bit is leftmost, as in `Base.bitstring`.
 ```jldoctest
 julia> bstring(UInt16(11); rev=false)
 "0000000000001011"

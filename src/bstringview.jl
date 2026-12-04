@@ -1,3 +1,9 @@
+"""
+    BStringViews
+
+This submodule implements [`BStringView`](@ref), which views any representation of bits as an
+`AbstractString` of `'0'` and `'1'`.
+"""
 module BStringViews
 
 # Maybe @bsv should be removed, or have a different name
@@ -5,6 +11,21 @@ export BStringView, @bsv, bstringview
 
 import ...BitsX.BitsBase
 
+"""
+    BStringView{AT} <: AbstractString
+
+A view of data of type `AT` as a string of `'0'` and `'1'`. The data may be any value whose
+bits can be read with [`bit`](@ref BitsX.BitsBase.bit), for example an integer, a
+`Vector{Bool}`, or a bit string.
+
+Use [`bstringview`](@ref) to construct a `BStringView`.
+
+# Examples
+```jldoctest
+julia> BStringView(UInt8(5), 3)
+"101"
+```
+"""
 struct BStringView{AT} <: AbstractString
     data::AT
     len::Int
@@ -29,7 +50,7 @@ end
 
 
 """
-   bstringview(v, [n])
+    bstringview(v, [n])
 
 Return an `AbstractString` view of `v` that represent a sequence of bits.
 

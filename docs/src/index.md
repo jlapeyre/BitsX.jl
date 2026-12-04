@@ -11,6 +11,18 @@ end
 BitsX
 ```
 
+## Submodules
+
+The submodules with their own pages in this manual are documented there. The others are:
+
+```@docs
+BitsX.Bits
+BitsX.BStrings
+BitsX.ParseBin
+BitsX.BStringViews
+BitsX.API
+```
+
 ## Contents
 
 ```@contents

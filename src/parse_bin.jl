@@ -1,3 +1,8 @@
+"""
+    ParseBin
+
+This submodule implements [`parse_bin`](@ref), a fast parser of bit strings.
+"""
 module ParseBin
 
 using Base: CodeUnits

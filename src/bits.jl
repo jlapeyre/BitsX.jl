@@ -1,3 +1,9 @@
+"""
+    Bits
+
+This submodule implements masks, random bit strings, `undigits`, bit counting, and other
+functions for manipulating bits, built on the abstractions in [`BitsX.BitsBase`](@ref).
+"""
 module Bits
 
 import ..BitsX: Word
@@ -37,6 +43,13 @@ end
 # is to generate random bits: for example `bstring(rand(UInt))`
 @inline _randbitstring(rng::Random.AbstractRNG, n::Integer) = Random.randstring(rng, (_ZERO_CHAR_CODE, _ONE_CHAR_CODE), n)::String
 
+"""
+    BitStringSampler(nbits::Int)
+
+A sampler for use with `rand` that generates random bit strings of length `nbits`.
+
+See [`randbitstring`](@ref).
+"""
 struct BitStringSampler
     nbits::Int
 end
@@ -266,13 +279,13 @@ julia> undigits([2, 4])
 
 julia> undigits([2, 4]; rev=true)
 24
-```
 
 julia> undigits(UInt8, [1, 0, 1, 1]; base=2)
 0x0d
 
 julia> bstring(undigits(UInt8, [1, 0, 1, 1]; base=2); pad=true)
 "1011"
+```
 """
 undigits(A; base=10, rev=false) = undigits(Int, A; base, rev)
 
@@ -326,7 +339,7 @@ end
 ###
 
 """
-    bitgetindex(::Type{OT}=T, x::T, bitinds)::Bool
+    bitgetindex([::Type{OT} = T], x::T, bitinds)
 
 Return the sub-collection of the bits in `x` specified by `bitinds`.
 The return type is `OT` which defaults to the input type.
@@ -472,7 +485,7 @@ bit_count_ones(s::AbstractString) = sum(is_one_char, codeunits(s))
 """
     bit_count_zeros(v)
 
-Count the number of bit values in `v` equal to one.
+Count the number of bit values in `v` equal to zero.
 """
 bit_count_zeros(x) = count_zeros(x)
 bit_count_zeros(s::AbstractString) = sum(is_zero_char, codeunits(s))
@@ -500,7 +513,7 @@ end
 
 # TODO: Check row vs column major
 """
-   BitStringArray{T <: AbstractVector{<:AbstractString}, N} <: AbstractArray{Bool, N}
+    BitStringArray{T <: AbstractVector{<:AbstractString}, N} <: AbstractArray{Bool, N}
 
 An array of `Bool`s represented by a vector of bitstrings.
 """

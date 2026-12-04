@@ -77,7 +77,7 @@ function bitarray(x::Union{Integer, Base.IEEEFloat}, dims::Int...)
 end
 
 """
-    bitarray!(vector::AbstractVector{<:Unsigned}, [dims]) where {T}
+    bitarray!(vector::AbstractVector{T}, [dims]) where {T<:Unsigned}
 
 Return a `BitArray` with dimensions `dims` using `vector` as `chunks`.
 
