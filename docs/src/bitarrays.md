@@ -1,9 +1,7 @@
+# Constructing `BitArray`s
+
 ```@meta
 CurrentModule = BitsX.BitArrays
-```
-
-```@contents
-Pages = ["bitarrays.md"]
 ```
 
 ```@autodocs

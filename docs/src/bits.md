@@ -2,63 +2,74 @@
 CurrentModule = BitsX.Bits
 ```
 
-## Contents
-```@contents
-Pages = ["bits.md"]
-Depth = 5
+# Masks and other bit functions
+
+## Masks
+
+Functions that create masks default to the integer type [`Word`](@ref).
+
+```@docs
+Word
 ```
 
-### Masking
-
-#### `mask`
+### `mask`
 ```@docs
 mask
 ```
 
-#### `masked`
+### `masked`
 ```@docs
 masked
 ```
 
-
-#### `rightmask`
+### `rightmask`
 ```@docs
 rightmask
 ```
 
-#### `leftmask`
+### `leftmask`
 ```@docs
 leftmask
 ```
 
-#### `rangemask`
+### `rangemask`
 ```@docs
 rangemask
 ```
 
-### Miscellany
+## Miscellany
 
-#### `undigits`
+### `undigits`
 ```@docs
 undigits
 ```
 
-#### `bitcollect`
+### `bitcollect`
 ```@docs
 bitcollect
 ```
 
-#### `bit_count_ones`
+### `bit_count_ones`
 ```@docs
 bit_count_ones
 ```
 
-#### `bit_count_zeros`
+### `bit_count_zeros`
 ```@docs
 bit_count_zeros
 ```
 
-#### `BitStringArray`
+### `bitgetindex`
+```@docs
+bitgetindex
+```
+
+### `fliporder`
+```@docs
+fliporder
+```
+
+### `BitStringArray`
 
 `BitStringArray` has essential things implemented. Documentation is incomplete.
 

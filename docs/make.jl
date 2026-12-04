@@ -17,18 +17,21 @@ Documenter.DocMeta.setdocmeta!(BitsX, :DocTestSetup, :(using BitsX); recursive=t
 
 makedocs(
     sitename = "BitsX",
-    format = Documenter.HTML(),
+    format = Documenter.HTML(edit_link = "main"),
     doctest = true,
     modules = Module[BitsX],
-    warnonly = true,
+    warnonly = false,
 
     pages = [
         "Introduction" => "index.md",
-        "BitsBase" => "bitsbase.md",
-        "Working with bit strings" => "bitstrings.md",
-        "Masks and miscellany" => "bits.md",
-        "BitArrays" => "bitarrays.md",
-        "Everything else" => "misc.md",
+        "Core abstractions" => "bitsbase.md",
+        "Bit strings" => "bitstrings.md",
+        "Masks and bit functions" => "bits.md",
+        "Constructing BitArrays" => "bitarrays.md",
+        "Static bit vectors" => "staticbitvectors.md",
+        "Bit array views" => "bitarrayviews.md",
+        "BitArraysX" => "bitarraysx.md",
+        "Wide unsigned integers" => "bitintegers.md",
     ]
 )
 
@@ -36,5 +39,6 @@ makedocs(
 # See "Hosting Documentation" and deploydocs() in the Documenter manual
 # for more information.
 deploydocs(
-    repo = "https://github.com/jlapeyre/BitsX.jl.git"
+    repo = "https://github.com/jlapeyre/BitsX.jl.git",
+    devbranch = "main",
 )

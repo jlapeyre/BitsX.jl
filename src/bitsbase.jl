@@ -8,7 +8,7 @@ that have minimal dependence on the representation of the bits. Bits can be repr
 integers, arrays of unsigned integers, `String`s, and lazy views of each of these as a different
 bit representation. We want to write methods that don't depend on which representation we use.
 
-Analogs to [`Base.collect`](@extref), `size`, `sizeof`, `getindex`, `eachindex`, `axes` are
+Analogs to `collect`, `size`, `sizeof`, `getindex`, `eachindex`, `axes` are
 [`BitsX.Bits.bitcollect`](@ref), [`bitsize`](@ref), [`bitsizeof`](@ref), [`bit`](@ref),
 [`biteachindex`](@ref), and [`bitaxes`](@ref).
 

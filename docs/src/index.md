@@ -1,20 +1,30 @@
 # BitsX.jl
 
 ```@meta
+CurrentModule = BitsX
 DocTestSetup = quote
     using BitsX
 end
 ```
 
-## BitsX
 ```@docs
 BitsX
 ```
 
 ## Contents
+
 ```@contents
-Pages = ["index.md", "bitsbase.md", "bitstrings.md", "bits.md", "misc.md"]
-Depth = 5
+Pages = [
+    "bitsbase.md",
+    "bitstrings.md",
+    "bits.md",
+    "bitarrays.md",
+    "staticbitvectors.md",
+    "bitarrayviews.md",
+    "bitarraysx.md",
+    "bitintegers.md",
+]
+Depth = 2
 ```
 
 ## Index
