@@ -1,7 +1,7 @@
 """
     module BitsX
 
-`BitsX` is a collection of types and functions for working with representations bits.
+`BitsX` is a collection of types and functions for working with representations of bits.
 
 A main idea is to have a convenient, performant, and uniform interface to working with representations
 of bits in various data types. For example a vector of bits may be represented as a value of any
@@ -13,8 +13,8 @@ of `Vector{Bool}`, `UInt64`, `String`, etc. The abstractions supporting this ide
    characters may be present as well.
 
 !!! warning
-    The API of `BitsX` is large, perhapse too large. Much of it is rather exploratory and incomplete.
-    In particular, interfaces for types that require a lot of implemenation are incomplete.
+    The API of `BitsX` is large, perhaps too large. Much of it is rather exploratory and incomplete.
+    In particular, interfaces for types that require a lot of implementation are incomplete.
 
     `BitsX.jl` has recently been reorganized and modularized. It might be a good idea to split it into
      smaller packages.
@@ -46,7 +46,7 @@ import Reexport
     const Word = UInt
 
 The default data type used in creating bit masks. This
-is inherited by several funcions that use bit masks.
+is inherited by several functions that use bit masks.
 
 This is used inconsistently
 """

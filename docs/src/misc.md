@@ -1,6 +1,6 @@
 ## Everything else
 
-Docstrings for functions and object that are not yet organized in these docs
+Docstrings for functions and objects that are not yet organized in these docs
 are presented below.
 
 ```@meta

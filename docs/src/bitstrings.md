@@ -10,10 +10,10 @@ CurrentModule = BitsX
 
 ## Creating and parsing bit strings
 
-[`parse_bin`](@ref) converts a bit string to a bitstype value, such as `UInt64`.
-[`parse_bin`](@ref) is similar to `Base.parse`, but is faster, and more versatile.
+[`parse_bin`](@ref) converts a bit string to a bits-type value, such as `UInt64`.
+[`parse_bin`](@ref) is similar to `Base.parse`, but is faster and more versatile.
 
-[`bstring`](@ref) creates a bit string from the bits in a bitstype value, or another object representing an array of bits. [`bstring`](@ref) is similar to `Base.bitstring` in function and performance, but is more versatile.
+[`bstring`](@ref) creates a bit string from the bits in a bits-type value, or another object representing an array of bits. [`bstring`](@ref) is similar to `Base.bitstring` in function and performance, but is more versatile.
 
 ### Functions
 

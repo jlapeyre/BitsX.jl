@@ -70,7 +70,7 @@ example, for `v = UInt64(1)`, the length of the string is `64`. For `v::Abstract
 the number of bits is `length(v)`.
 
 If `n` is zero, then the length of the string is the minimum number of bits needed to
-represent `v`. For example
+represent `v`.
 
 # Examples
 ```jldoctest
@@ -90,7 +90,7 @@ julia> bstringview(UInt16(7))
 "1110000000000000"
 ```
 
-`String(bstringview(v))` converts `v` to a `String.
+`String(bstringview(v))` converts `v` to a `String`.
 ```jldoctest
 julia> v = bstringview(UInt64(7), 0); vs = String(v); (v, vs)
 ("111", "111")

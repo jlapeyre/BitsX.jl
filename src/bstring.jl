@@ -3,7 +3,7 @@ module BStrings
 export bstring
 
 module _BStrings
-# TODO: putthis back
+# TODO: put this back
 #using ..BitsX.BitsBase: bitsizeof
 bitsizeof(::Type{T}) where T = 8 * sizeof(T)
 
@@ -36,7 +36,7 @@ end
 #    If sep==0, then `len` is also the unconditional length of the string
 # `str_len` is the length of the string, which may include spaces if sep!=0
 # `sep` is the number of bits between spaces. If sep==0, then no spaces are written.
-# `indf` is either `identity` or a function reverses indices.
+# `indf` is either `identity` or a function that reverses indices.
 @inline  function ___bin(x, len::Int, str_len, sep::Int, indf)
     StringMemory = Base.StringMemory
     bitcast = Base.bitcast
@@ -140,8 +140,8 @@ If `len` is an `Int`, then the string will have length `len`.  If `len` is
 greater than the bit-width of `x` then the string will be padded with `'0'`. If `len`
 is smaller than the bit-width of `x`, then upper bits will be truncated.
 
-If `pad` is `true`, then the behavior of `len` is modified: At least all bits other than
-leading zeros are written.  By setting `len` large enough you can write leading zeros as
+If `pad` is `true`, then the behavior of `len` is modified: at least all bits other than
+leading zeros are written. By setting `len` large enough you can write leading zeros as
 well.
 
 If `sep` is greater than zero, a space is inserted every `sep` bits.

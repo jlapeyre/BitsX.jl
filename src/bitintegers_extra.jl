@@ -37,7 +37,7 @@ represent `nbits` bits. The widths are restricted to multiples of eight.
 """
 @inline function min_uint_byte_width(n_bits::Int)::Int
     # TODO: Remove check for testing
-    n_bits >= 0 || throw(DomainError(n_bits, lazy"n_bits Must be non-negative. Got $n_bits"))
+    n_bits >= 0 || throw(DomainError(n_bits, lazy"n_bits must be non-negative. Got $n_bits"))
     n_bits == 0 && return 1
     (q, r) = divrem(n_bits, 8)
     if iszero(r)
@@ -58,8 +58,8 @@ represent `nbits` bits. The widths are restricted to multiples of eight.
 """
     uint_type(n_bits::Integer)
 
-Return an `n_bits`-bit unsigned integers type `UIntn_bits`.
-`n_bits` must be a positive mulitple of `8`.
+Return an `n_bits`-bit unsigned integer type `UIntn_bits`.
+`n_bits` must be a positive multiple of `8`.
 
 If `UIntn` does not exist, construct `UIntn` and `Intn`.
 """
@@ -87,7 +87,7 @@ end
 Return an `n_bytes`-byte unsigned integer type.
 
 The returned type is named `UIntX` where `X = 8 * n_bytes`.
-If `UIntX` does not exist construct `UIntX` and `IntX`.
+If `UIntX` does not exist, construct `UIntX` and `IntX`.
 """
 @inline uint_type_bytes(n_bytes::Integer) = uint_type(8 * n_bytes)
 

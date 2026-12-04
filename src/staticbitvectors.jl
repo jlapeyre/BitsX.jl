@@ -168,7 +168,7 @@ abstract type AbstractStaticBitVectorLen{T} <: AbstractStaticBitVector{T} end
 """
     bitstring(bv::AbstractStaticBitVector)
 
-Return `bv` as a `String` of only  `'0'` and `'1'`.
+Return `bv` as a `String` of only `'0'` and `'1'`.
 """
 Base.bitstring(bv::AbstractStaticBitVectorLen) = string(parent(bv); base=2)
 
@@ -177,7 +177,7 @@ Base.:(<<)(x::T, i) where T<:AbstractStaticBitVectorLen = T(x.x << i, length(x))
 
 # This is no faster than the more general method below.
 # Why is this one restricted to AbstractStaticBitVectorLen ?
-# Whey not use it for all AbstractStaticBitVector ?
+# Why not use it for all AbstractStaticBitVector ?
 # Lack of tests.
 # This is slower in fact than more generic method below
 # @inline function Base.iterate(bv::AbstractStaticBitVectorLen, i::Int=1)
@@ -282,7 +282,7 @@ bitlength(::StaticBitVectorN{<:Any, N}) where N = N
 
 # WARNING: These definitions allow, for example efficient inserting an Int into a Dictionary
 # with StaticBitVectorN keys. But, it may have unintended consequences for hashing
-# Advantage is this is more general than writing methods for Dicitonary and we
+# Advantage is this is more general than writing methods for Dictionary and we
 # don't have to depend on Dictionaries
 Base.isequal(v::StaticBitVectorN, x) = isequal(x, v.x)
 Base.isequal(v1::StaticBitVectorN, v2::StaticBitVectorN) = isequal(v1.x, v2.x)
@@ -397,7 +397,7 @@ Base.show(io::IO, ::MIME"text/plain", v::AbstractStaticBitVector) = show(io, v)
     bits([T], s::AbstractString; strip::Bool=false)
 
 Convert the string `s` representing a binary number to a `StaticBitVector`. This method
-can be used to convert the string representation of an `b::StaticBitVector` back to
+can be used to convert the string representation of a `b::StaticBitVector` back to
 `b`. So, it behaves like `Base.parse(::Int, x)` in that the bits in the string are in the
 same order as the bits in `b`.
 
@@ -405,7 +405,7 @@ same order as the bits in `b`.
 the smallest unsigned integer type capable of representing `s` will be used. If `T` is not
 specified, the compiler cannot infer the output type which degrades performance.
 
-Spaces, and the characters '>', '<' are stripped from `s` if `strip` is `true`.
+Spaces and the characters `'>'` and `'<'` are stripped from `s` if `strip` is `true`.
 
 # Examples
 ```jldoctest

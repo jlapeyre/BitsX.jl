@@ -9,7 +9,7 @@
 arrays, tuples, etc.
 
 Parts of `BitsX` are similar to, and derived from, [`Bits.jl`](https://github.com/rfourquet/Bits.jl).
-Some bugs are fixed (I think there were some bugs fixed there in since I wrote this) and some design choices are different.
+Some bugs are fixed (some of these may since have been fixed in `Bits.jl` as well), and some design choices are different.
 The scope of `BitsX` is wider.
 
 #### Documentation [(https://jlapeyre.github.io/BitsX.jl/dev)](https://jlapeyre.github.io/BitsX.jl/dev)
