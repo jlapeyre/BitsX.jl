@@ -4,7 +4,7 @@
 
 ## Unfinished. In fact, barely started
 ##
-## This is largely a copy of BitArray, but with Tuple's for storage. There is already at least one other package trying to do this. It should probably also
+## This is largely a copy of BitArray, but with Tuples for storage. There is already at least one other package trying to do this. It should probably also
 ## store the dimensions as type information as StaticArrays.jl does.
 ##
 ## It's not clear what kind of performance gains we can get. I see substantial improvement

@@ -37,7 +37,7 @@ struct BitArrayView{V, N, T, ET} <: AbstractArray{V, N}
 
     function BitArrayView{V, N, ET}(s::Union{AbstractString, Real}, dims; check::Bool=_DEFAULT_CHECK) where {V, N, ET}
         check && isa(s, AbstractString) && check_bitstring(s)
-        bitlength(s) >= prod(dims) || throw(DimensionMismatch("Input string length to small for array view"))
+        bitlength(s) >= prod(dims) || throw(DimensionMismatch("Input string length too small for array view"))
         N == length(dims) || throw(DimensionMismatch("dims don't match dimension"))
         return new{V, N, typeof(s), ET}(s, dims)
     end
@@ -61,7 +61,7 @@ Base.dataids(bv::BitArrayView) = Base.dataids(parent(bv))
     is_little_endian(bv::BitArrayView)
 
 Return `true` if the bits in the representation `bv` of `parent(bv)`, where the latter is
-a bitsttype, have the least significant bit at index `1`.
+a bits type, have the least significant bit at index `1`.
 
 For other wrapped types, such as `String`, return `true` if the indexing is not reversed.
 """
@@ -101,10 +101,10 @@ bitvecview(::Type{V}, x::Real, len::Integer=bitlength(x), ::Val{ET}=Val(false)) 
 """
     bitmatview([::Type{V} = Bool], str, [ncols::Integer = isqrt(bitlength(str))]; kwargs...)
 
-Return a view of the bitstring `str` as a matrix, a `BitMatrixView{V, T} <: AbstractMatrix{T}`.
+Return a view of the bitstring `str` as a matrix, a `BitMatrixView{V, T} <: AbstractMatrix{V}`.
 
 If `ncols` is supplied, the number of rows will be the largest compatible with the length of `str`.
-On construction `str` will be validated as a bitstring. If the keyword arg `check=false` is passed,
+On construction `str` will be validated as a bitstring. If the keyword argument `check=false` is passed,
 then no such check is made.
 """
 bitmatview(args...; kwargs...) = bitmatview(Bool, args...; kwargs...)
@@ -166,7 +166,7 @@ end
 # Avoids a slow fallback with `sum`
 Base._count(::typeof(identity), B::BitArrayView, ::Colon, init) = init + sum(isone, B)
 
-# This returns an AbstractString not neccessarily a String. Probably want a String
+# This returns an AbstractString not necessarily a String. Probably want a String
 Base.String(bs::BitArrayView{<:Any, <:Any, <:AbstractString}) = parent(bs)
 Base.String(bs::BitArrayView{<:Any, <:Any, <:Real}) = String(bitstringview(parent(bs)))
 

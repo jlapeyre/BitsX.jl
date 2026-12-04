@@ -9,7 +9,7 @@ integers, arrays of unsigned integers, `String`s, and lazy views of each of thes
 bit representation. We want to write methods that don't depend on which representation we use.
 
 Analogs to [`Base.collect`](@extref), `size`, `sizeof`, `getindex`, `eachindex`, `axes` are
- [`BitsX.Bits.bitcollect`](@ref), [`bitsize`](@ref), [`bitsizeof`](@ref), [`bit`](@ref),
+[`BitsX.Bits.bitcollect`](@ref), [`bitsize`](@ref), [`bitsizeof`](@ref), [`bit`](@ref),
 [`biteachindex`](@ref), and [`bitaxes`](@ref).
 
 An example of a function built on these abstractions is [`bitcollect`](@ref), which
@@ -42,7 +42,7 @@ julia> bitlength.((x, v, s, codeunits(s)))
 A goal is that there be little or no performance penalty for using this interface.
 
 For example, because the bitstrings contain only ASCII characters, `bitlength(::String)` does not
-traverse the entire string
+traverse the entire string:
 ```julia
 julia> s = "1"^1000;
 
@@ -114,7 +114,7 @@ asint(x::Integer) = x
 asint(x::AbstractFloat) = reinterpret(Signed, x) # Signed gets all the types we need
 
 asuint(x::Integer) = unsigned(x)
-asuint(x::AbstractFloat) = reinterpret(Unsigned, x) # Signed gets all the types we need
+asuint(x::AbstractFloat) = reinterpret(Unsigned, x) # Unsigned gets all the types we need
 
 """
     is_one_char(x)
@@ -172,7 +172,7 @@ Convert `x` to the ASCII code for character `'0'` or `'1'`.  One of `isbinzero(x
 `isbinzero` and `isbinone` fall back to `iszero` and `isone` where this makes sense.
 
 `T` must implement `iszero` (or `zero`) and `isone` (or `one`). Alternatively, you can
-implement `isbinzero` (or `binzero`) and `isbinone` (or `binone`)
+implement `isbinzero` (or `binzero`) and `isbinone` (or `binone`).
 
 # Examples
 ```jldoctest
@@ -196,8 +196,8 @@ end
 
 The value of type `T` representing bit value zero.
 
-If `T <: Integer`, or a matrix thereof, return `zero(::T)`.  If `T` is other
-`AbstractArray`, `AbstractString`, `AbstractFloat`, `Complex`, throw a `MethodError`.
+If `T <: Integer`, or a matrix thereof, return `zero(::T)`. If `T` is any other
+`AbstractArray`, or an `AbstractString`, `AbstractFloat`, or `Complex`, throw a `MethodError`.
 
 The fallback method returns `zero(x)`.
 """
@@ -314,9 +314,9 @@ from_binary_char(x) = from_binary_char(Bool, x)
 """
     isbin(b)::Bool
 
-Return `true` is `b` represents a binary digit.
+Return `true` if `b` represents a binary digit.
 
-This is of course subjective in general. But this package has rules for what values
+This is, of course, subjective in general. But this package has rules for what values
 of various types can be interpreted as `Bool`s.
 
 # Examples
@@ -406,7 +406,7 @@ is_bitstring(s::AbstractVector{UInt8}) = count_bits(s) == length(s)
 Return the number of characters (or bytes) that are `'1'` or `'0'`,
 (`0x30` or `0x31`).
 
-It is assumed that `s` is an ASCII string. `count_bits` may be useul if
+It is assumed that `s` is an ASCII string. `count_bits` may be useful if
 the string includes formatting characters, for example spaces.
 """
 count_bits(s::AbstractString) = count_bits(codeunits(s))
@@ -415,8 +415,8 @@ count_bits(v::AbstractVector{UInt8}) = count(is_binary_char, v)
 """
     check_bitstring(bit_str::Union{AbstractString, AbstractVector{UInt8}})
 
-Throw an `ArgumentError` unless  all characters in `bit_str` are either `'0'` or `'1'`.
-Otherwise return nothing.
+Throw an `ArgumentError` unless all characters in `bit_str` are either `'0'` or `'1'`.
+Otherwise, return `nothing`.
 
 # Examples
 ```jldocstring
@@ -615,7 +615,7 @@ bitsize(t::Tuple) = (length(t),)
 """
     bitaxes(B)
 
-Return the valid range of indices for array B when interpreted as an array of bits.
+Return the valid range of indices for array `B` when interpreted as an array of bits.
 """
 function bitaxes(A)
 #    @inline
@@ -629,7 +629,7 @@ bitaxes1(A) = bitaxes(A)[1]
 """
     biteachindex(A)
 
-Create an iterable object for visiting each index of B when interpreted as an array of bits.
+Create an iterable object for visiting each index of `A` when interpreted as an array of bits.
 """
 biteachindex(A) = bitaxes1(A)
 # bitaxes1(A) = (@inline; bitaxes(A)[1])
@@ -762,7 +762,7 @@ end
 """
     unsafe_tstbit(p::Ptr{T}, i::Integer)::Bool where {T}
 
-Return the value of `i`th bit of `p`. This is dangerous,
+Return the value of the `i`th bit of `p`. This is dangerous:
 there is no bounds check.
 """
 unsafe_tstbit(p::Ptr{T}, i::Integer) where {T} =

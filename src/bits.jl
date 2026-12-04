@@ -92,7 +92,7 @@ Fill array `a` with random bitstrings.
 Return `n::T` such that the `i`th bit and all bits to the right (lower)
 are one, and all bits to the left of the `i`th bit (higher) are zero.
 
-See also [`leftmask`](@ref), `rangemask`, `mask`.
+See also [`leftmask`](@ref), [`rangemask`](@ref), [`mask`](@ref).
 # Examples
 ```jldoctest
 julia> bitstring(rightmask(UInt8, 3))
@@ -112,7 +112,7 @@ julia> bitstring(rightmask(UInt8, 3))
 Return `n::T` such that the `i`th bit and all bits to the left (higher)
 are one, and all bits to the right of the `i`th bit (lower) are zero.
 
-See `rightmask`, `rangemask`, `mask`.
+See also [`rightmask`](@ref), [`rangemask`](@ref), [`mask`](@ref).
 # Examples
 ```jldoctest
 julia> bitstring(leftmask(UInt8, 3))
@@ -133,10 +133,10 @@ leftmask(::ZeroBased, i::Integer) = leftmask(i + 1)
     rangemask([T=UInt], (ilo, ihi)...)
 
 Return `n::T` such that all bits in the range `ilo` to `ihi`, inclusive, are
-one, and all other bits are zero. If `Tuples` `(ilo, ihi)...` are given,
+one, and all other bits are zero. If tuples `(ilo, ihi)...` are given,
 then set bits in each range to one.
 
-See `leftmask`, `rightmask`, `mask`.
+See also [`leftmask`](@ref), [`rightmask`](@ref), [`mask`](@ref).
 
 # Examples
 ```jldoctest
@@ -165,7 +165,7 @@ Return `n::T` with the specified bits set to one and the rest zero.
 The bits specified by each item in `itr` will be set to one.
 Overlaps between ranges will have their bits set to one.
 
-See `leftmask`, `rightmask`, `rangemask`.
+See also [`leftmask`](@ref), [`rightmask`](@ref), [`rangemask`](@ref).
 # Examples
 ```jldoctest
 julia> bitstring(mask(UInt8, 3))
@@ -222,8 +222,8 @@ masked(args...) = masked(OneBased(), args...)
 """
     normalize_bitstring(str::AbstractString)
 
-Remove all characters (more precisely, code points) from `str` that are not one
-of `'0'` and `'1'`, if such characters exist. Otherwise, return `str`
+Remove all characters (more precisely, code points) from `str` that are neither
+`'0'` nor `'1'`, if such characters exist. Otherwise, return `str`
 unchanged.
 """
 function normalize_bitstring(str::AbstractString)
@@ -249,7 +249,7 @@ end
 """
     undigits([IntT=Int], A; base=10, rev=false)::IntT
 
-The inverse of `digits`. That is `undigits(digits(n; base); base) == n`.
+The inverse of `digits`. That is, `undigits(digits(n; base); base) == n`.
 The number returned is of type `IntT` provided that the type is stable
 under `+` and `*`, and that each element of `A` can be converted to `IntT`.
 

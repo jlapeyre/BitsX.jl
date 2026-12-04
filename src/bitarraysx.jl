@@ -207,7 +207,7 @@ end
 """
     num_bit_chunks(::Type{T}, n::Int) where T
 
-Return the number of elements of type `T` are needed to represent `n` bits.
+Return the number of elements of type `T` needed to represent `n` bits.
 """
 function num_bit_chunks(::Type{T}, n::Int) where T
     _divX(T, n + bitsizeof(T) - 1)
@@ -235,7 +235,7 @@ end
 # The following does not work for BitArrayAlt without some modification.
 # Quick perf test shows that this is also faster for, say UInt8 and UInt32
 # than using fallback in abstractarrays.jl.
-# Modfied from Base
+# Modified from Base
 # # Assigning an array of bools is more complicated, but we can still do some
 # # work on chunks by combining X and I 64 bits at a time to improve perf by ~40%
 function _unsafe_setindex!(B::BitArrayX{T}, X::AbstractArray, I::BitArrayX{T}) where T
@@ -270,7 +270,7 @@ function _unsafe_setindex!(B::BitArrayX{T}, X::AbstractArray, I::BitArrayX{T}) w
 end
 
 ## Unless the following are implemented correctly, to some level of completeness
-## the the interface will be broken.
+## the interface will be broken.
 ##
 # ## similar, fill!, copy! etc ##
 
@@ -339,7 +339,7 @@ function BitArrayAlt(chunks::Chunks{T}, dims::Int...) where T
 end
 
 # Return the number of elements of type T needed to encode n_coding_bits.
-# For example if T=UInt8, and n_coding_bits = 21, then the results is
+# For example if T=UInt8, and n_coding_bits = 21, then the result is
 # three. That is three UInt8's per block
 function _get_block_size(::Type{T}, n_coding_bits) where {T<:Unsigned}
     a, b = divrem(n_coding_bits, bitsizeof(T))
@@ -353,7 +353,7 @@ end
 #   For example: If `n_coding_bits = 21`, and `T=UInt8`, then a block
 #   is three UInt8s, or 24 bits. The first three bits per block are unused.
 # Data is a `Vector{T}`.
-# Data is conceptually paritioned into "blocks" of `block_size` elements each.
+# Data is conceptually partitioned into "blocks" of `block_size` elements each.
 # The length in bits of a block is `block_size * bitsizeof(T)`
 # Logically, we want blocks of size `n_coding_bits` bits. But we have to pad this
 # to `block_size * bitsizeof(T)` in general.

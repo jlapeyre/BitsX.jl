@@ -105,7 +105,7 @@ Convert an integer coded as a binary string (characters `'1'` and `'0'`) to an u
 
 The return type is `T`. If the first argument is omitted, then the return type is the narrowest suitable unsigned integer type.
 
-The type `T` is typically a bits type `UInt8`, `UInt16`, `Float64`, etc., where the number of bits is a factor of `8`.
+The type `T` is typically a bits type `UInt8`, `UInt16`, `Float64`, etc., where the number of bits is a multiple of `8`.
 The largest unsigned integer type that is pre-generated from `BitIntegers.jl` is `UInt1024`. If `T` is omitted,
 a type that has not been pre-generated will be created.
 
@@ -114,10 +114,10 @@ Leading zeros are included in the calculation of the width of the resulting inte
 If `filter` is `true`, then characters other than `'1'` and `'0'` are ignored rather than raising an error. In
 this way, formatting, such as spaces, may be included in the input string.
 
-If `rev` is `true` then the string is parsed from right to left rather than left to right. This incurrs no performance penalty.
+If `rev` is `true`, then the string is parsed from right to left rather than left to right. This incurs no performance penalty.
 
-!!! warning "Ascii only"
-    Non-ascii characters in the bitstring, even with `filter=true` will probably result in an error or incorrect results.
+!!! warning "ASCII only"
+    Non-ASCII characters in the bitstring, even with `filter=true`, will probably result in an error or incorrect results.
 
 
 # Examples
@@ -163,7 +163,7 @@ julia> x = parse_bin(BigInt, s); (x, typeof(x))
 
 !!! warning
     If characters other than '0' and '1' are present and `filter=true`, then the minimum bit width may be computed incorrectly.
-    However if `T` is a bitstype, then no minimum bit width need be computed.
+    However, if `T` is a bits type, then no minimum bit width needs to be computed.
 ```jldoctest
 julia> parse_bin("1"^8; filter=true)
 0xff
@@ -179,8 +179,8 @@ julia> parse_bin(UInt8, "1"^8 * " "^8; filter=true)
 
 # Comparison with `Base.parse`
 
-* `parse_bin` is roughly 5 to 10 faster.
-* `parse_bin` can optionally ignore non-coding characters (formatting, for example) in the string
+* `parse_bin` is roughly 5 to 10 times faster.
+* `parse_bin` can optionally ignore non-coding characters (formatting, for example) in the string.
 * `parse_bin` can accept `AbstractVector{UInt8}` as input.
 * `parse_bin` can parse the characters in reverse order (at no performance cost).
 
@@ -188,7 +188,7 @@ julia> parse_bin(UInt8, "1"^8 * " "^8; filter=true)
 
 Usually `parse_bin` is faster than `Base.parse`. The factor varies from about 5 to 10. However, for bit widths
 larger than about 650, `parse_bin` first parses the string as a `BigInt` using `Base.parse` and then converts
-to the appropriate fixed-wdith unsigned integer type.
+to the appropriate fixed-width unsigned integer type.
 
 `parse_bin` is often much faster if `T` is supplied because otherwise the return type cannot be inferred.
 """
@@ -221,7 +221,7 @@ function _rev_func(rev::Bool, str)
 end
 
 # Types Unsigned and Integer,  return the min-width unsigned int
-# I tried signatues to make a single method, but was unable to get all cases correct.
+# I tried signatures to make a single method, but was unable to get all cases correct.
 function parse_bin(::Type{Unsigned} ,  s_or_c::Union{AbstractString, CodeUnits}; filter::Bool=false, rev::Bool=false )
     parse_bin(s_or_c; filter, rev)
 end
