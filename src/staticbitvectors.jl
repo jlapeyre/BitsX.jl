@@ -66,7 +66,8 @@ end
     bits(x::Real)
 
 Create an immutable view on the bits of `x` as a vector of `Bool`, similar to a `BitVector`.
-If `x` is a `BigInt`, the vector has length [`Bits.INF`](@ref).
+If `x` is a `BigInt`, the length of the vector is the number of bits in the limbs that store `x`,
+that is, a multiple of 64 (on 64-bit systems).
 Currently, no bounds check is performed when indexing into the vector.
 
 # Examples

@@ -2,149 +2,156 @@
 CurrentModule = BitsX.BitsBase
 ```
 
-## Contents
-```@contents
-Pages = ["bitsbase.md"]
-Depth = 5
-```
-
-## BitsBase
+# Core abstractions: `BitsBase`
 
 ```@docs
 BitsBase
 ```
 
-#### `binzero`
+## Bit values and characters
+
+### `binzero`
 ```@docs
 binzero
 ```
 
-#### `binone`
+### `binone`
 ```@docs
 binone
 ```
 
-#### `isbinzero`
+### `isbinzero`
 ```@docs
 isbinzero
 ```
 
-#### `isbinzero`
+### `isbinone`
 ```@docs
 isbinone
 ```
 
-#### `isbin`
+### `isbin`
 ```@docs
 isbin
 ```
 
-#### `is_zero_char`
+### `is_zero_char`
 ```@docs
 is_zero_char
 ```
 
-#### `is_one_char`
+### `is_one_char`
 ```@docs
 is_one_char
 ```
 
-#### `is_binary_char`
+### `is_binary_char`
 ```@docs
 is_binary_char
 ```
 
-#### `to_binary_char`
+### `to_binary_char`
 ```@docs
 to_binary_char
 ```
 
-#### `to_binary_char_code`
+### `to_binary_char_code`
 ```@docs
 to_binary_char_code
 ```
 
-#### `from_binary_char`
+### `from_binary_char`
 ```@docs
 from_binary_char
 ```
 
-#### `bitconvert`
+### `bitconvert`
 ```@docs
 bitconvert
 ```
 
-#### `min_bits`
-```@docs
-min_bits
-```
+## Sizes, lengths, and indices
 
-#### `min_dits`
-```@docs
-min_dits
-```
-
-#### `bitaxes`
-```@docs
-bitaxes
-```
-
-#### `biteachindex`
-```@docs
-biteachindex
-```
-
-#### `bitlastindex`
-```@docs
-bitlastindex
-```
-
-#### `bitsizeof`
+### `bitsizeof`
 ```@docs
 bitsizeof
 ```
 
-#### `bitsize`
-```@docs
-bitsize
-```
-
-#### `bitlength`
+### `bitlength`
 ```@docs
 bitlength
 ```
 
-#### `count_bits`
+### `bitsize`
+```@docs
+bitsize
+```
+
+### `bitaxes`
+```@docs
+bitaxes
+```
+
+### `biteachindex`
+```@docs
+biteachindex
+```
+
+### `bitlastindex`
+```@docs
+bitlastindex
+```
+
+### `count_bits`
 ```@docs
 count_bits
 ```
 
-#### `bit`
+### `min_bits`
+```@docs
+min_bits
+```
+
+### `min_dits`
+```@docs
+min_dits
+```
+
+## Accessing bits
+
+### `bit`
 ```@docs
 bit
 ```
 
-#### `tstbit`
+### `tstbit`
 ```@docs
 tstbit
 ```
 
-#### `bit0`
+### `bit0`
 ```@docs
 bit0
 ```
 
-#### `tstbit0`
+### `tstbit0`
 ```@docs
 tstbit0
 ```
 
-#### `ZeroBased`
+### `unsafe_tstbit`
+```@docs
+unsafe_tstbit
+```
+
+## Index base
+
+### `ZeroBased`
 ```@docs
 ZeroBased
 ```
 
-#### `OneBased`
+### `OneBased`
 ```@docs
 OneBased
 ```
